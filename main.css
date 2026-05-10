@@ -1,0 +1,1641 @@
+/* ==========================================================================
+   سباع الجزيرة - التنسيقات الأساسية
+   ==========================================================================
+   يحتوي على:
+   - متغيرات CSS (الألوان، الخطوط، القياسات)
+   - Reset
+   - Typography
+   - Buttons (الأزرار الخشبية)
+   - Signs & Boards (الألواح)
+   - HUD (شريط الحالة)
+   - Modals (النوافذ المنبثقة)
+   - Utilities
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. المتغيرات (CSS Variables)
+   ========================================================================== */
+:root {
+
+    /* ---------- الألوان الأساسية ---------- */
+    /* الخشب — بني رملي دافئ كأعمدة الصخور في الصورة */
+    --color-wood-light: #C48848;
+    --color-wood-medium: #9B6530;
+    --color-wood-dark: #7A4A24;
+    --color-wood-darker: #4A2E18;
+
+    /* الحجر — رمادي-أرديزي بارد كصخور الماء */
+    --color-stone: #8A9490;
+    --color-stone-dark: #565E5C;
+
+    /* الذهب — كهرماني دافئ */
+    --color-gold-light: #F0D06A;
+    --color-gold: #fdc57b;
+    --color-gold-dark: #A87808;
+
+    /* النار والبركان — برتقالي-أحمر كالحمم */
+    --color-red: #C84020;
+    --color-red-dark: #9A2E10;
+
+    /* الطبيعة — أخضر غامق مكتوم كأشجار الصورة */
+    --color-forest: #3D5828;
+    --color-forest-dark: #243418;
+
+    /* الخلفيات الورقية — عاجي دافئ كالسحاب في الصورة */
+    --color-parchment: #F0E0B8;
+    --color-parchment-dark: #D8C898;
+    --color-cream: #FAF0D8;
+
+    /* النصوص */
+    --color-text-dark: #2A1810;
+    --color-text-medium: #4A2E18;
+    --color-text-light: #FAF0D8;
+    --color-text-muted: #8A7A5A;
+
+    /* اللاعبون */
+    --color-player-1: #fdc57b;
+    /* كهرماني ذهبي */
+    --color-player-2: #B55E72;
+    /* وردي عتيق كأشجار الزهر في الصورة */
+
+    /* حالات (Success/Warning/Error) */
+    --color-success: #4A7030;
+    --color-warning: #D8903A;
+    --color-error: #C84020;
+
+
+    /* ---------- الخطوط ---------- */
+    --font-title: 'Lalezar', cursive;
+    --font-body: 'IBM Plex Sans Arabic', sans-serif;
+
+    /* أحجام الخطوط */
+    --fs-xs: 14px;
+    --fs-sm: 16px;
+    --fs-base: 18px;
+    --fs-md: 22px;
+    --fs-lg: 28px;
+    --fs-xl: 36px;
+    --fs-2xl: 48px;
+    --fs-3xl: 64px;
+    --fs-hero: 96px;
+
+
+    /* ---------- المسافات (Spacing) ---------- */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 40px;
+    --space-2xl: 64px;
+
+
+    /* ---------- الحواف والزوايا ---------- */
+    /* تصميم مينيمال — بدون زوايا دائرية */
+    --radius-sm: 0;
+    --radius-md: 0;
+    --radius-lg: 0;
+    --radius-xl: 0;
+    --radius-full: 9999px;
+
+    --border-thin: 2px;
+    --border-md: 4px;
+    --border-thick: 6px;
+    --border-extra-thick: 10px;
+
+
+    /* ---------- الظلال (Shadows) ---------- */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
+    --shadow-xl: 0 16px 40px rgba(0, 0, 0, 0.5);
+    --shadow-inset: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-gold-glow: 0 0 20px rgba(224, 168, 58, 0.6);
+    --shadow-text: 2px 2px 0 rgba(0, 0, 0, 0.4);
+    --shadow-text-gold: 2px 2px 0 rgba(168, 120, 8, 0.8);
+
+
+    /* ---------- الانتقالات (Transitions) ---------- */
+    --transition-fast: 150ms ease;
+    --transition-base: 250ms ease;
+    --transition-slow: 400ms ease;
+    --transition-bounce: 400ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+
+    /* ---------- Z-Index ---------- */
+    --z-base: 1;
+    --z-hud: 10;
+    --z-dropdown: 50;
+    --z-modal-overlay: 100;
+    --z-modal: 110;
+    --z-notification: 200;
+    --z-vfx: 300;
+    --z-loading: 9999;
+
+
+    /* ---------- القياسات المخصّصة ---------- */
+    --hud-height: 120px;
+    --hexagon-size: 180px;
+    --button-height: 64px;
+    --button-height-large: 80px;
+
+    /* --- New Redesign Variables --- */
+    --level-screen-bg: url('../assets/images/backgrounds/bg_beach.jpg');
+}
+
+
+/* ==========================================================================
+   2. Reset (إعادة ضبط افتراضيات المتصفح)
+   ========================================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: var(--fs-base);
+    line-height: 1.6;
+    color: var(--color-text-dark);
+    background: var(--color-wood-darker);
+    direction: rtl;
+    overflow: hidden;
+    min-height: 100vh;
+    min-width: 1280px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    pointer-events: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: inherit;
+}
+
+input {
+    font: inherit;
+    border: none;
+    outline: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-title);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-gold);
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+
+/* ==========================================================================
+   3. Typography
+   ========================================================================== */
+.font-title {
+    font-family: var(--font-title);
+}
+
+.font-body {
+    font-family: var(--font-body);
+}
+
+.text-gold {
+    color: var(--color-gold);
+    text-shadow: var(--shadow-text);
+}
+
+.text-dark {
+    color: var(--color-text-dark);
+}
+
+.text-light {
+    color: var(--color-text-light);
+}
+
+
+/* ==========================================================================
+   4. الحاوية الرئيسية (Game Container)
+   ========================================================================== */
+.game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: var(--color-wood-darker);
+}
+
+
+/* ==========================================================================
+   5. الشاشات (Screens)
+   ========================================================================== */
+.screen {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    opacity: 0;
+    transition: opacity var(--transition-slow);
+    pointer-events: none;
+}
+
+.screen--active {
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+    animation: screenFadeIn var(--transition-slow) forwards;
+    pointer-events: auto;
+}
+
+
+@keyframes screenFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* ==========================================================================
+   6. الأزرار الخشبية (Wooden Buttons)
+   ========================================================================== */
+.btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 200px;
+    height: var(--button-height);
+    padding: 0 var(--space-xl);
+    font-family: var(--font-body);
+    font-size: var(--fs-md);
+    font-weight: 700;
+    color: var(--color-text-light);
+    text-shadow: var(--shadow-text);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-base);
+    outline: none;
+    letter-spacing: 0.5px;
+}
+
+/* الأزرار الخشبية الأساسية */
+.btn--wood {
+    background: var(--color-wood-medium);
+    border: var(--border-md) solid var(--color-wood-darker);
+    box-shadow:
+        var(--shadow-md),
+        inset 0 2px 0 rgba(255, 248, 231, 0.3),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.3);
+}
+
+.btn--wood:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background: var(--color-wood-light);
+    box-shadow:
+        var(--shadow-lg),
+        inset 0 2px 0 rgba(255, 248, 231, 0.4),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.3),
+        0 0 20px rgba(253, 197, 123, 0.4);
+}
+
+.btn--wood:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow:
+        var(--shadow-sm),
+        inset 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* الأزرار الحمراء (للأفعال المهمة) */
+.btn--red {
+    background: var(--color-red);
+    border: var(--border-md) solid var(--color-wood-darker);
+    box-shadow:
+        var(--shadow-md),
+        inset 0 2px 0 rgba(255, 255, 255, 0.2),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.3);
+}
+
+.btn--red:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow:
+        var(--shadow-lg),
+        0 0 20px rgba(184, 74, 57, 0.5);
+}
+
+.btn--red:active:not(:disabled) {
+    transform: translateY(2px);
+}
+
+/* الأزرار الكبيرة */
+.btn--large {
+    min-width: 280px;
+    height: var(--button-height-large);
+    font-size: var(--fs-lg);
+    padding: 0 var(--space-2xl);
+}
+
+/* الأزرار الصغيرة */
+.btn--small {
+    min-width: 140px;
+    height: 48px;
+    font-size: var(--fs-sm);
+    padding: 0 var(--space-lg);
+}
+
+/* الأزرار معطّلة */
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: grayscale(40%);
+}
+
+.btn-text {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ==========================================================================
+   7. أزرار الأيقونات (Icon Buttons)
+   ========================================================================== */
+.btn-icon {
+    width: 56px;
+    height: 56px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-stone);
+    border: var(--border-md) solid var(--color-wood-darker);
+    border-radius: var(--radius-md);
+    font-size: var(--fs-lg);
+    transition: all var(--transition-base);
+    box-shadow:
+        var(--shadow-md),
+        inset 0 2px 0 rgba(255, 255, 255, 0.3);
+}
+
+.btn-icon:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow:
+        var(--shadow-lg),
+        0 0 15px rgba(253, 197, 123, 0.4);
+}
+
+.btn-icon:active:not(:disabled) {
+    transform: translateY(2px);
+}
+
+.btn-icon--square {
+    width: 79px;
+    height: 79px;
+    font-size: calc(var(--fs-xl) * 1.1);
+}
+
+/* استبدال إيموجي زر الرهان بالأيقونة الفنية */
+#btn-bet .icon-bet {
+    display: inline-block;
+    width: 88px;
+    height: 88px;
+    background: url('../assets/images/icons/icon_bet.png') center/contain no-repeat;
+    font-size: 0;
+    color: transparent;
+    filter: drop-shadow(0 0 16px rgba(253, 197, 123, 0.55));
+}
+
+/* استبدال إيموجي زر المتجر بأيقونة icon_shop.png */
+.icon-shop {
+    display: inline-block;
+    width: 88px;
+    height: 88px;
+    background: url('../assets/images/icons/icon_shop.png') center/contain no-repeat;
+    font-size: 0;
+    color: transparent;
+    filter: drop-shadow(0 0 16px rgba(253, 197, 123, 0.55));
+}
+
+/* أيقونات الأفعال الكبيرة في شاشة المستوى — توهج بدلاً من الصندوق */
+.topics-bottom-actions .btn-icon,
+.topics-bottom-actions .btn-icon--square,
+.question-top-actions .btn-icon,
+.question-top-actions .btn-icon--square {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    width: auto !important;
+    height: auto !important;
+    padding: var(--space-sm);
+    transition: transform var(--transition-base), filter var(--transition-base);
+}
+
+.topics-bottom-actions .btn-icon:hover,
+.topics-bottom-actions .btn-icon--square:hover,
+.question-top-actions .btn-icon:hover,
+.question-top-actions .btn-icon--square:hover {
+    transform: translateY(-3px) scale(1.06);
+}
+
+.topics-bottom-actions .btn-icon:hover .icon-shop,
+.topics-bottom-actions .btn-icon:hover .icon-bet,
+.question-top-actions .btn-icon:hover .icon-shop {
+    filter: drop-shadow(0 0 28px rgba(253, 197, 123, 0.9));
+}
+
+.btn-icon:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* ==========================================================================
+   8. الألواح (Signs & Boards)
+   ========================================================================== */
+
+/* لوح خشبي عام */
+.sign-board {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-lg) var(--space-2xl);
+    background: var(--color-wood-medium);
+    border: var(--border-thick) solid var(--color-wood-darker);
+    border-radius: var(--radius-md);
+    box-shadow:
+        var(--shadow-lg),
+        inset 0 2px 0 rgba(255, 248, 231, 0.3),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.3);
+    color: var(--color-text-light);
+    text-shadow: var(--shadow-text);
+}
+
+/* لوح العنوان الكبير */
+.sign-board--title {
+    padding: var(--space-xl) var(--space-2xl);
+    min-width: 600px;
+}
+
+/* لوح صغير */
+.sign-board--small {
+    padding: var(--space-md) var(--space-xl);
+    min-width: 300px;
+    font-size: var(--fs-base);
+    background:
+        url('../assets/images/ui/sign_small.png') center/100% 100% no-repeat,
+        linear-gradient(180deg,
+            var(--color-wood-light) 0%,
+            var(--color-wood-medium) 100%);
+    border-color: transparent;
+    box-shadow: none;
+}
+
+/* اللوح الورقي (Parchment) */
+.parchment-board {
+    position: relative;
+    max-width: 900px;
+    padding: var(--space-2xl) var(--space-xl);
+    background:
+        url('../assets/images/ui/board_parchment.png') center/100% 100% no-repeat,
+        linear-gradient(180deg,
+            var(--color-parchment) 0%,
+            var(--color-parchment-dark) 100%);
+    border: var(--border-thick) solid var(--color-wood-dark);
+    border-radius: var(--radius-md);
+    color: var(--color-text-dark);
+    box-shadow:
+        var(--shadow-xl),
+        inset 0 0 40px rgba(139, 115, 85, 0.2);
+}
+
+.parchment-board::before,
+.parchment-board::after {
+    content: '';
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: radial-gradient(circle, rgba(139, 115, 85, 0.4) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.parchment-board::before {
+    top: 10px;
+    right: 10px;
+}
+
+.parchment-board::after {
+    bottom: 10px;
+    left: 10px;
+}
+
+/* Parchment مصغّر */
+.parchment-mini {
+    padding: var(--space-md) var(--space-lg);
+    background: linear-gradient(180deg,
+            var(--color-parchment) 0%,
+            var(--color-parchment-dark) 100%);
+    border: var(--border-md) solid var(--color-wood-dark);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-dark);
+}
+
+
+/* ==========================================================================
+   9. HUD (شريط الحالة العلوي)
+   ========================================================================== */
+.hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--hud-height);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: var(--space-md);
+    padding: var(--space-md) var(--space-lg);
+    background: linear-gradient(180deg,
+            rgba(74, 45, 23, 0.95) 0%,
+            rgba(74, 45, 23, 0.75) 100%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: var(--border-md) solid var(--color-wood-darker);
+    z-index: var(--z-hud);
+    box-shadow: var(--shadow-lg);
+}
+
+.hud--compact {
+    height: 90px;
+}
+
+/* بيانات اللاعب في HUD */
+.hud-player {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--space-md);
+    background: linear-gradient(180deg,
+            rgba(200, 150, 96, 0.3) 0%,
+            rgba(107, 66, 38, 0.3) 100%);
+    border: var(--border-thin) solid var(--color-wood-medium);
+    border-radius: var(--radius-md);
+}
+
+.hud-player--1 {
+    border-color: var(--color-player-1);
+    box-shadow: 0 0 10px rgba(18, 188, 255, 0.3);
+}
+
+.hud-player--2 {
+    border-color: var(--color-player-2);
+    box-shadow: 0 0 10px rgba(255, 8, 42, 0.3);
+    text-align: left;
+}
+
+.hud-player-name {
+    font-family: var(--font-title);
+    font-size: var(--fs-md);
+    color: var(--color-text-light);
+    text-shadow: var(--shadow-text);
+    margin-bottom: var(--space-xs);
+}
+
+.hud-stats {
+    display: flex;
+    gap: var(--space-md);
+    align-items: center;
+}
+
+.hud-player--2 .hud-stats {
+    justify-content: flex-end;
+}
+
+.hud-stat {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    color: var(--color-text-light);
+    font-family: var(--font-body);
+    font-weight: 700;
+}
+
+.hud-icon {
+    display: inline-block;
+    width: 50px;
+    height: 50px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.hud-icon--gold {
+    background-image: url('../assets/images/icons/icon_gold.png');
+    background-color: transparent;
+}
+
+.hud-icon--hp {
+    background-image: url('../assets/images/icons/icon_hp.png');
+    background-color: transparent;
+}
+
+.hud-icon--streak {
+    background-image: url('../assets/images/icons/icon_streak.png');
+    background-color: transparent;
+}
+
+.hud-icon--timer {
+    background-image: url('../assets/images/icons/icon_timer.png');
+    background-color: transparent;
+}
+
+.hud-icon--bet {
+    background-image: url('../assets/images/icons/icon_bet.png');
+    background-color: transparent;
+}
+
+.hud-icon--steal {
+    background-image: url('../assets/images/icons/icon_steal.png');
+    background-color: transparent;
+}
+
+.hud-value {
+    font-size: var(--fs-md);
+    text-shadow: var(--shadow-text);
+    min-width: 40px;
+}
+
+/* مركز HUD */
+.hud-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 var(--space-lg);
+}
+
+.hud-level-name {
+    font-family: var(--font-title);
+    font-size: var(--fs-lg);
+    color: var(--color-gold);
+    text-shadow: var(--shadow-text);
+}
+
+.hud-round-info {
+    font-size: var(--fs-sm);
+    color: var(--color-text-light);
+    margin-top: var(--space-xs);
+}
+
+.hud-turn {
+    font-family: var(--font-title);
+    font-size: var(--fs-base);
+    color: var(--color-gold-light);
+    margin-top: var(--space-xs);
+    animation: pulseGlow 2s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+
+    0%,
+    100% {
+        opacity: 0.8;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* HUD مصغّر (داخل شاشة السؤال) */
+.hud-player-mini {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-sm) var(--space-md);
+    color: var(--color-text-light);
+}
+
+.hud-player-name-mini {
+    font-family: var(--font-title);
+    font-size: var(--fs-base);
+    color: var(--color-gold);
+}
+
+.hud-gold-mini {
+    font-size: var(--fs-sm);
+    margin-top: 2px;
+}
+
+/* المؤقت */
+.hud-timer-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+    min-width: 200px;
+}
+
+.hud-timer {
+    font-family: var(--font-title);
+    font-size: var(--fs-2xl);
+    color: var(--color-gold);
+    text-shadow: var(--shadow-text-gold);
+    line-height: 1;
+}
+
+.hud-timer-bar {
+    width: 200px;
+    height: 12px;
+    background: rgba(0, 0, 0, 0.4);
+    border: var(--border-thin) solid var(--color-wood-darker);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.hud-timer-fill {
+    height: 100%;
+    background: linear-gradient(90deg,
+            var(--color-success) 0%,
+            var(--color-gold) 50%,
+            var(--color-error) 100%);
+    width: 100%;
+    transition: width 1s linear, background-color var(--transition-base);
+}
+
+.hud-timer--warning .hud-timer {
+    color: var(--color-warning);
+    animation: timerPulse 1s ease-in-out infinite;
+}
+
+.hud-timer--critical .hud-timer {
+    color: var(--color-error);
+    animation: timerPulse 0.5s ease-in-out infinite;
+}
+
+@keyframes timerPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+
+/* ==========================================================================
+   10. المودالات (Modals)
+   ========================================================================== */
+.modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: var(--z-modal-overlay);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+
+.modal--active {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    position: relative;
+    z-index: var(--z-modal);
+    max-width: 600px;
+    width: 90%;
+    max-height: 85vh;
+    background: linear-gradient(180deg,
+            var(--color-parchment) 0%,
+            var(--color-parchment-dark) 100%);
+    border: var(--border-thick) solid var(--color-wood-dark);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    color: var(--color-text-dark);
+    overflow: hidden;
+    animation: modalSlideIn var(--transition-bounce);
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-40px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-content--large {
+    max-width: 900px;
+}
+
+/* مودال المتجر — خلفية البازار بدون طبقة داكنة */
+.modal-content--shop {
+    background: url('../assets/images/backgrounds/bg_shop.jpg') center/cover no-repeat;
+}
+
+.modal-content--event {
+    max-width: 550px;
+    text-align: center;
+    padding: var(--space-2xl);
+}
+
+.modal-content--explanation {
+    max-width: 700px;
+}
+
+/* رأس المودال */
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-lg) var(--space-xl);
+    background: linear-gradient(180deg,
+            var(--color-wood-light) 0%,
+            var(--color-wood-medium) 100%);
+    border-bottom: var(--border-md) solid var(--color-wood-darker);
+    color: var(--color-text-light);
+}
+
+.modal-title {
+    font-family: var(--font-title);
+    font-size: var(--fs-lg);
+    text-shadow: var(--shadow-text);
+}
+
+.modal-close {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-red);
+    border: var(--border-thin) solid var(--color-wood-darker);
+    border-radius: var(--radius-full);
+    color: var(--color-text-light);
+    font-size: var(--fs-md);
+    font-weight: 700;
+    transition: all var(--transition-fast);
+}
+
+.modal-close:hover {
+    transform: scale(1.1);
+    background: var(--color-red-dark);
+}
+
+/* جسم المودال */
+.modal-body {
+    padding: var(--space-xl);
+    max-height: 60vh;
+    overflow-y: auto;
+    line-height: 1.8;
+}
+
+.modal-body::-webkit-scrollbar {
+    width: 10px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+    background: var(--color-parchment-dark);
+    border-radius: var(--radius-full);
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+    background: var(--color-wood-medium);
+    border-radius: var(--radius-full);
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover {
+    background: var(--color-wood-dark);
+}
+
+.modal-actions {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+    margin-top: var(--space-xl);
+    flex-wrap: wrap;
+}
+
+
+/* ==========================================================================
+   11. مودال الأحداث العشوائية (Event Modal)
+   ========================================================================== */
+.event-icon {
+    width: 280px;
+    height: 280px;
+    margin: 0 auto var(--space-lg);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 180px;
+    line-height: 1;
+    animation: eventIconFloat 3s ease-in-out infinite;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.4));
+}
+
+@keyframes eventIconFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(2deg);
+    }
+}
+
+.event-name {
+    font-family: var(--font-title);
+    font-size: var(--fs-xl);
+    color: var(--color-wood-darker);
+    text-shadow: 1px 1px 0 rgba(253, 197, 123, 0.5);
+    margin-bottom: var(--space-md);
+}
+
+.event-description {
+    font-size: var(--fs-md);
+    color: var(--color-text-medium);
+    line-height: 1.6;
+    margin-bottom: var(--space-xl);
+}
+
+
+/* ==========================================================================
+   12. مودال شرح الإجابة (Explanation Modal)
+   ========================================================================== */
+.explanation-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    padding: var(--space-lg) var(--space-xl);
+    background: linear-gradient(180deg,
+            var(--color-wood-light) 0%,
+            var(--color-wood-medium) 100%);
+    border-bottom: var(--border-md) solid var(--color-wood-darker);
+    color: var(--color-text-light);
+}
+
+.explanation-icon {
+    font-size: var(--fs-2xl);
+    line-height: 1;
+}
+
+.explanation-icon.correct {
+    color: var(--color-success);
+    filter: drop-shadow(0 0 8px rgba(107, 142, 61, 0.6));
+}
+
+.explanation-icon.wrong {
+    color: var(--color-error);
+    filter: drop-shadow(0 0 8px rgba(184, 74, 57, 0.6));
+}
+
+.explanation-title {
+    font-family: var(--font-title);
+    font-size: var(--fs-xl);
+    text-shadow: var(--shadow-text);
+}
+
+.explanation-correct-answer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--space-xl);
+    background: linear-gradient(180deg,
+            rgba(107, 142, 61, 0.2) 0%,
+            rgba(107, 142, 61, 0.1) 100%);
+    border-bottom: var(--border-thin) solid var(--color-wood-medium);
+    font-size: var(--fs-md);
+    font-family: var(--font-body);
+}
+
+.explanation-label {
+    color: var(--color-text-medium);
+    font-weight: 700;
+}
+
+.explanation-answer-text {
+    color: var(--color-success);
+    font-weight: 900;
+    font-size: var(--fs-lg);
+    font-family: var(--font-title);
+}
+
+.explanation-body {
+    padding: var(--space-xl);
+}
+
+.explanation-text {
+    font-size: var(--fs-base);
+    line-height: 1.9;
+    color: var(--color-text-dark);
+    text-align: center;
+}
+
+.modal-content--explanation .btn {
+    display: block;
+    margin: 0 auto var(--space-xl);
+}
+
+
+/* ==========================================================================
+   13. الإشعارات (Notifications)
+   ========================================================================== */
+.notifications-container {
+    position: fixed;
+    top: calc(var(--hud-height) + var(--space-md));
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    z-index: var(--z-notification);
+    pointer-events: none;
+    width: 100%;
+    max-width: 500px;
+    align-items: center;
+}
+
+.notification {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md) var(--space-xl);
+    background: linear-gradient(180deg,
+            var(--color-wood-light) 0%,
+            var(--color-wood-medium) 100%);
+    border: var(--border-md) solid var(--color-wood-darker);
+    border-radius: var(--radius-md);
+    color: var(--color-text-light);
+    font-family: var(--font-body);
+    font-size: var(--fs-base);
+    box-shadow: var(--shadow-lg);
+    animation:
+        notificationSlideIn var(--transition-bounce),
+        notificationSlideOut var(--transition-base) forwards;
+    animation-delay: 0s, 3.5s;
+    pointer-events: auto;
+    text-shadow: var(--shadow-text);
+}
+
+.notification--achievement {
+    border-color: var(--color-gold);
+    box-shadow:
+        var(--shadow-lg),
+        0 0 20px rgba(253, 197, 123, 0.5);
+}
+
+.notification--success {
+    background: linear-gradient(180deg, #8BAD5A 0%, var(--color-success) 100%);
+    border-color: #4A6B28;
+}
+
+.notification--warning {
+    background: linear-gradient(180deg, #E8A33D 0%, #C78820 100%);
+    border-color: #8B5E1C;
+}
+
+.notification--error {
+    background: linear-gradient(180deg, #D65A48 0%, var(--color-error) 100%);
+    border-color: var(--color-red-dark);
+}
+
+.notification-icon {
+    font-size: var(--fs-lg);
+    flex-shrink: 0;
+}
+
+.notification-content {
+    flex: 1;
+}
+
+.notification-title {
+    font-family: var(--font-title);
+    font-size: var(--fs-md);
+    margin-bottom: 2px;
+}
+
+.notification-message {
+    font-size: var(--fs-sm);
+    opacity: 0.9;
+}
+
+@keyframes notificationSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes notificationSlideOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+}
+
+
+/* ==========================================================================
+   14. طبقة التأثيرات البصرية (VFX Layer)
+   ========================================================================== */
+.vfx-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: var(--z-vfx);
+    overflow: hidden;
+}
+
+/* بريق (Sparkle) */
+.vfx-sparkle {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    background: radial-gradient(circle,
+            var(--color-gold-light) 0%,
+            var(--color-gold) 50%,
+            transparent 100%);
+    border-radius: var(--radius-full);
+    animation: sparkleFloat 2s ease-out forwards;
+}
+
+@keyframes sparkleFloat {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0);
+    }
+
+    20% {
+        opacity: 1;
+        transform: translateY(-20px) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-100px) scale(0.5);
+    }
+}
+
+
+/* ==========================================================================
+   15. شاشة التحميل (Loading Screen)
+   ========================================================================== */
+#screen-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url('../assets/images/backgrounds/bg_loading.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    z-index: var(--z-loading);
+}
+
+.loading-content {
+    text-align: center;
+    color: var(--color-text-light);
+    background: rgba(0, 0, 0, 0.6);
+    padding: var(--space-2xl);
+    border: 2px solid var(--color-gold);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.loading-title {
+    margin-bottom: var(--space-xl);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo-img {
+    max-width: 100%;
+    height: auto;
+    max-height: 250px;
+    animation: logoGlow 4s ease-in-out infinite;
+}
+
+@keyframes logoGlow {
+
+    0%,
+    100% {
+        filter:
+            drop-shadow(3px 3px 0 var(--color-wood-darker)) drop-shadow(0 0 15px rgba(253, 197, 123, 0.4)) drop-shadow(0 0 30px rgba(253, 197, 123, 0.2));
+    }
+
+    50% {
+        filter:
+            drop-shadow(3px 3px 0 var(--color-wood-darker)) drop-shadow(0 0 25px rgba(253, 197, 123, 0.7)) drop-shadow(0 0 50px rgba(253, 197, 123, 0.4));
+    }
+}
+
+
+
+
+
+@keyframes titleGlow {
+
+    0%,
+    100% {
+        text-shadow:
+            var(--shadow-text-gold),
+            0 0 20px rgba(253, 197, 123, 0.4);
+    }
+
+    50% {
+        text-shadow:
+            var(--shadow-text-gold),
+            0 0 40px rgba(253, 197, 123, 0.8);
+    }
+}
+
+.loading-spinner {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto var(--space-lg);
+    border: 6px solid rgba(253, 197, 123, 0.2);
+    border-top-color: var(--color-gold);
+    border-radius: var(--radius-full);
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loading-text {
+    font-family: var(--font-title);
+    font-size: var(--fs-md);
+    color: var(--color-text-light);
+    opacity: 0.8;
+}
+
+
+/* ==========================================================================
+   16. Utilities (فئات مساعدة)
+   ========================================================================== */
+
+/* Background Utilities */
+.bg-loading-fallback {
+    background-image: url('../assets/images/backgrounds/bg_loading.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.invisible {
+    visibility: hidden !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.flex {
+    display: flex;
+}
+
+.flex-col {
+    flex-direction: column;
+}
+
+.flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.gap-sm {
+    gap: var(--space-sm);
+}
+
+.gap-md {
+    gap: var(--space-md);
+}
+
+.gap-lg {
+    gap: var(--space-lg);
+}
+
+.gap-xl {
+    gap: var(--space-xl);
+}
+
+.mt-sm {
+    margin-top: var(--space-sm);
+}
+
+.mt-md {
+    margin-top: var(--space-md);
+}
+
+.mt-lg {
+    margin-top: var(--space-lg);
+}
+
+.mt-xl {
+    margin-top: var(--space-xl);
+}
+
+.mb-sm {
+    margin-bottom: var(--space-sm);
+}
+
+.mb-md {
+    margin-bottom: var(--space-md);
+}
+
+.mb-lg {
+    margin-bottom: var(--space-lg);
+}
+
+.mb-xl {
+    margin-bottom: var(--space-xl);
+}
+
+.w-full {
+    width: 100%;
+}
+
+.h-full {
+    height: 100%;
+}
+
+/* ألوان اللاعبين (Utility) */
+.text-player-1 {
+    color: var(--color-player-1);
+}
+
+.text-player-2 {
+    color: var(--color-player-2);
+}
+
+.border-player-1 {
+    border-color: var(--color-player-1);
+}
+
+.border-player-2 {
+    border-color: var(--color-player-2);
+}
+
+
+/* ==========================================================================
+   17. اختيار النص (Selection)
+   ========================================================================== */
+::selection {
+    background: var(--color-gold);
+    color: var(--color-text-dark);
+}
+
+
+/* ==========================================================================
+   19. تجاوزات التصميم المينيمال (Minimal overrides)
+   ----------------------------------------------------------------------------
+   تُسطّح التدرجات وتُزيل الزوايا الدائرية على عناصر الواجهة العامة.
+   تُحافظ على الصور والشارات والمؤشر الدائري (border-radius:50%).
+   ========================================================================== */
+.btn,
+.btn--wood,
+.btn--red,
+.btn-icon,
+.btn-icon--square,
+.modal-content,
+.modal-header,
+.sign-board,
+.sign-board--title,
+.sign-board--small,
+.parchment-board,
+.parchment-mini,
+.question-board,
+.question-topic,
+.power-card,
+.shop-player-info,
+.hud-timer-bar,
+.hud-timer-fill,
+.player-input,
+.player-input-frame,
+.option-btn,
+.steal-banner,
+.title-board {
+    border-radius: 0 !important;
+}
+
+/* تسطيح التدرجات لعناصر الواجهة الرئيسية مع الإبقاء على صور الخلفية */
+.btn--wood {
+    background: var(--color-wood-medium) !important;
+}
+
+.btn--red {
+    background: var(--color-red) !important;
+}
+
+.btn-icon {
+    background: var(--color-stone) !important;
+}
+
+.modal-header {
+    background: var(--color-wood-dark) !important;
+}
+
+.sign-board,
+.sign-board--title {
+    background: var(--color-wood-medium) !important;
+    box-shadow: none !important;
+}
+
+/* أزل الإطار الخشبي ولكن أبقِ صورة اللوح */
+.parchment-board,
+.parchment-mini {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.question-topic {
+    background: var(--color-wood-medium) !important;
+}
+
+.option-btn {
+    background: var(--color-wood-medium) !important;
+}
+
+/* إبقاء الزوايا الدائرية للعناصر التي تحتاجها فعلاً */
+.loading-spinner,
+.notification--circle,
+.btn-icon--circle {
+    border-radius: 50% !important;
+}
+
+
+/* ==========================================================================
+   18. Focus States (للوصولية)
+   ========================================================================== */
+.btn:focus-visible,
+.btn-icon:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
+}
+
+/* ==========================================================================
+   20. أزرار مينيمال موحّدة (Unified Minimal Buttons)
+   ========================================================================== */
+.btn,
+.btn--wood,
+.btn--red,
+.btn--large,
+.btn--small,
+.btn-icon,
+.btn-icon--square,
+.btn-icon--active,
+.option-btn,
+.active-power-btn,
+.hud-power-btn,
+.tp-powers .hud-power-btn,
+.modal-close {
+    background: #f7edbb !important;
+    background-image: none !important;
+    color: #3A1A10 !important;
+    border: none !important;
+    border-radius: 9999px !important;
+    box-shadow: inset 0 -4px 0 0 #d9c870 !important;
+    text-shadow: none !important;
+}
+
+/* Hover — gentle lift, keep inner highlight, no colored glow */
+.btn:hover:not(:disabled),
+.btn--wood:hover:not(:disabled),
+.btn--red:hover:not(:disabled),
+.btn-icon:hover:not(:disabled),
+.option-btn:hover:not(:disabled),
+.active-power-btn:hover:not(:disabled),
+.hud-power-btn:hover:not(:disabled),
+.modal-close:hover {
+    transform: translateY(-2px) !important;
+    background: #f0e3a0 !important;
+    box-shadow: inset 0 -4px 0 0 #d9c870 !important;
+}
+
+/* Active / pressed */
+.btn:active:not(:disabled),
+.btn-icon:active:not(:disabled),
+.option-btn:active:not(:disabled),
+.active-power-btn:active:not(:disabled),
+.hud-power-btn:active:not(:disabled) {
+    transform: translateY(0) !important;
+    box-shadow: inset 0 -2px 0 0 #d9c870 !important;
+}
+
+/* Disabled */
+.btn:disabled,
+.btn-icon:disabled,
+.option-btn:disabled,
+.active-power-btn:disabled,
+.hud-power-btn:disabled {
+    opacity: 0.45 !important;
+    filter: grayscale(35%) !important;
+    cursor: not-allowed !important;
+}
+
+/* Option-btn correct — أخضر غامق مكتوم كالغابة */
+.option-btn--correct {
+    background: #6A9040 !important;
+    color: #F0E8C8 !important;
+    box-shadow: inset 0 -4px 0 0 #8AB860 !important;
+}
+
+/* Option-btn wrong — وردي-أحمر كحمم البركان */
+.option-btn--wrong {
+    background: #B84030 !important;
+    color: #FAF0D8 !important;
+    box-shadow: inset 0 -4px 0 0 #D86050 !important;
+}
+
+.option-btn--selected {
+    transform: scale(0.98);
+    box-shadow: inset 0 -4px 0 0 #DCA86A, 0 0 0 3px rgba(58, 26, 16, 0.25) !important;
+}
+
+/* Modal close — keep round, tighten size */
+.modal-close {
+    width: 40px !important;
+    height: 40px !important;
+}

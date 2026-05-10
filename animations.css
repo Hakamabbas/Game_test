@@ -1,0 +1,827 @@
+/* ==========================================================================
+   سباع الجزيرة - الأنيميشن والحركات
+   ==========================================================================
+   يحتوي على:
+   - أنيميشن الدخول (Entry Animations)
+   - أنيميشن العنوان والتوهج (Glow & Title)
+   - أنيميشن الخلفيات (Backgrounds)
+   - أنيميشن العناصر التفاعلية (Interactive)
+   - أنيميشن السؤال والإجابات (Question) - مراحل لاحقة
+   - أنيميشن الصندوق (Loot) - مراحل لاحقة
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. أنيميشن الدخول (Entry Animations)
+   ========================================================================== */
+
+/* Fade In بسيط */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Fade Out */
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* Fade + Slide من الأسفل */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Fade + Slide من الأعلى */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Fade + Slide من اليمين */
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Fade + Slide من اليسار */
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Scale Up مع Bounce */
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* ==========================================================================
+   2. أنيميشن اللوح الخشبي (Title Board)
+   ========================================================================== */
+
+/* دخول لوح العنوان - يهبط مع ارتداد */
+@keyframes titleBoardEntry {
+    0% {
+        opacity: 0;
+        transform: translateY(-100px) scale(0.7) rotate(-5deg);
+    }
+    60% {
+        opacity: 1;
+        transform: translateY(10px) scale(1.05) rotate(2deg);
+    }
+    80% {
+        transform: translateY(-5px) scale(0.98) rotate(-1deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+    }
+}
+
+/* اهتزاز خفيف للّوح (swaying) */
+@keyframes boardSway {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(0.8deg); }
+    75% { transform: rotate(-0.8deg); }
+}
+
+/* تطبيق الاهتزاز المستمر على لوح العنوان */
+.title-board {
+    animation:
+        titleBoardEntry 1s var(--transition-bounce) both,
+        boardSway 5s ease-in-out 1.2s infinite;
+    transform-origin: top center;
+}
+
+
+/* ==========================================================================
+   3. أنيميشن القوائم (Menu Entry)
+   ========================================================================== */
+
+/* دخول القائمة الرئيسية */
+@keyframes menuEntry {
+    0% {
+        opacity: 0;
+        transform: translateY(60px) scale(0.9);
+    }
+    70% {
+        transform: translateY(-5px) scale(1.02);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* دخول كل زر بتأخير متدرّج (Stagger) */
+.main-menu .btn {
+    opacity: 0;
+    animation: fadeInUp 0.6s var(--transition-bounce) forwards;
+}
+
+.main-menu .btn:nth-child(1) { animation-delay: 0.6s; }
+.main-menu .btn:nth-child(2) { animation-delay: 0.75s; }
+.main-menu .btn:nth-child(3) { animation-delay: 0.9s; }
+
+/* دخول الأزرار الجانبية */
+.side-controls {
+    animation: fadeInRight 0.8s var(--transition-bounce) 1.2s both;
+}
+
+
+/* ==========================================================================
+   4. أنيميشن التوهج (Glow Effects)
+   ========================================================================== */
+
+/* توهج العنوان الذهبي */
+@keyframes titleGlow {
+    0%, 100% {
+        text-shadow:
+            3px 3px 0 var(--color-wood-darker),
+            0 0 20px rgba(232, 184, 74, 0.4),
+            0 0 40px rgba(232, 184, 74, 0.2);
+    }
+    50% {
+        text-shadow:
+            3px 3px 0 var(--color-wood-darker),
+            0 0 30px rgba(232, 184, 74, 0.8),
+            0 0 60px rgba(232, 184, 74, 0.5),
+            0 0 80px rgba(232, 184, 74, 0.3);
+    }
+}
+
+/* نبض خفيف */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* نبض التوهج */
+@keyframes pulseGlow {
+    0%, 100% {
+        opacity: 0.8;
+        filter: brightness(1);
+    }
+    50% {
+        opacity: 1;
+        filter: brightness(1.2);
+    }
+}
+
+
+/* ==========================================================================
+   5. أنيميشن السيفين (Swords)
+   ========================================================================== */
+
+/* دوران بطيء للسيفين */
+@keyframes swordsSpin {
+    0% {
+        transform: rotate(0deg) scale(1);
+    }
+    50% {
+        transform: rotate(180deg) scale(1.1);
+    }
+    100% {
+        transform: rotate(360deg) scale(1);
+    }
+}
+
+/* صدمة/تلامس السيوف */
+@keyframes swordsClash {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+        filter: brightness(1);
+    }
+    50% {
+        transform: scale(1.3) rotate(15deg);
+        filter: brightness(1.5);
+    }
+}
+
+
+/* ==========================================================================
+   6. أنيميشن الخلفيات (Backgrounds)
+   ========================================================================== */
+
+/* ضباب متحرك لشاشة القصة */
+@keyframes fogMove {
+    0%, 100% {
+        background-position: 0% 0%, 100% 100%;
+        opacity: 0.6;
+    }
+    50% {
+        background-position: 100% 50%, 0% 50%;
+        opacity: 0.9;
+    }
+}
+
+/* ومضة برق */
+@keyframes lightning {
+    0%, 95%, 100% {
+        opacity: 0;
+    }
+    96%, 98% {
+        opacity: 1;
+    }
+    97% {
+        opacity: 0;
+    }
+}
+
+/* خلفية نابضة (للأحداث العشوائية) */
+@keyframes bgPulse {
+    0%, 100% {
+        filter: brightness(1);
+    }
+    50% {
+        filter: brightness(1.3);
+    }
+}
+
+/* تموّج الأمواج (خفيف) */
+@keyframes waveMotion {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+
+/* ==========================================================================
+   7. أنيميشن الأزرار (Button Interactions)
+   ========================================================================== */
+
+/* ارتجاف خفيف عند تحويم (للأزرار المهمة) */
+@keyframes btnShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-2px); }
+    75% { transform: translateX(2px); }
+}
+
+/* توهج عند التحويم */
+@keyframes btnHoverGlow {
+    from {
+        box-shadow: 0 0 5px rgba(232, 184, 74, 0.4);
+    }
+    to {
+        box-shadow: 0 0 25px rgba(232, 184, 74, 0.8);
+    }
+}
+
+/* نقرة (Click Ripple) */
+@keyframes clickRipple {
+    from {
+        opacity: 0.6;
+        transform: scale(0);
+    }
+    to {
+        opacity: 0;
+        transform: scale(4);
+    }
+}
+
+
+/* ==========================================================================
+   8. أنيميشن المؤقت (Timer)
+   ========================================================================== */
+
+/* نبض المؤقت عند التحذير */
+@keyframes timerPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+/* ارتجاف المؤقت في الحالة الحرجة */
+@keyframes timerShake {
+    0%, 100% { transform: translateX(0) scale(1); }
+    20% { transform: translateX(-3px) scale(1.1); }
+    40% { transform: translateX(3px) scale(1.1); }
+    60% { transform: translateX(-2px) scale(1.05); }
+    80% { transform: translateX(2px) scale(1.05); }
+}
+
+
+/* ==========================================================================
+   9. أنيميشن الإجابات (Answer Reveal)
+   ========================================================================== */
+
+/* إجابة صحيحة */
+@keyframes correctAnswer {
+    0% {
+        transform: scale(1);
+        background-color: initial;
+    }
+    25% {
+        transform: scale(1.1);
+        background-color: rgba(107, 142, 61, 0.4);
+    }
+    100% {
+        transform: scale(1);
+        background-color: rgba(107, 142, 61, 0.6);
+    }
+}
+
+/* إجابة خاطئة */
+@keyframes wrongAnswer {
+    0% {
+        transform: translateX(0);
+        background-color: initial;
+    }
+    20% {
+        transform: translateX(-8px);
+        background-color: rgba(184, 74, 57, 0.4);
+    }
+    40% {
+        transform: translateX(8px);
+    }
+    60% {
+        transform: translateX(-4px);
+    }
+    80% {
+        transform: translateX(4px);
+    }
+    100% {
+        transform: translateX(0);
+        background-color: rgba(184, 74, 57, 0.6);
+    }
+}
+
+/* اختفاء خيار (من قدرات الحذف) */
+@keyframes optionFadeOut {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0.2;
+        transform: scale(0.95);
+        filter: grayscale(100%);
+    }
+}
+
+
+/* ==========================================================================
+   10. أنيميشن الإشعارات والإنجازات
+   ========================================================================== */
+
+/* دخول من الأعلى مع ارتداد */
+@keyframes notificationSlideDown {
+    0% {
+        opacity: 0;
+        transform: translateY(-60px) scale(0.8);
+    }
+    60% {
+        transform: translateY(10px) scale(1.05);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* توهج الإنجاز */
+@keyframes achievementGlow {
+    0%, 100% {
+        box-shadow:
+            var(--shadow-lg),
+            0 0 20px rgba(232, 184, 74, 0.5);
+    }
+    50% {
+        box-shadow:
+            var(--shadow-lg),
+            0 0 40px rgba(232, 184, 74, 0.9),
+            0 0 60px rgba(232, 184, 74, 0.4);
+    }
+}
+
+.notification--achievement {
+    animation:
+        notificationSlideDown 0.6s var(--transition-bounce),
+        achievementGlow 2s ease-in-out 0.6s infinite,
+        notificationSlideOut 0.4s ease 4.5s forwards;
+}
+
+
+/* ==========================================================================
+   11. أنيميشن العملات والنقاط (Coins & Points)
+   ========================================================================== */
+
+/* رفع العملة */
+@keyframes coinRise {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.5);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-40px) scale(1.2);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-80px) scale(1);
+    }
+}
+
+/* تصاعد النقاط (+10) */
+@keyframes scoreRise {
+    0% {
+        opacity: 0;
+        transform: translateY(0);
+    }
+    20% {
+        opacity: 1;
+        transform: translateY(-20px);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-80px);
+    }
+}
+
+/* دوران العملة الذهبية */
+@keyframes coinFlip {
+    0%, 100% { transform: rotateY(0deg); }
+    50% { transform: rotateY(180deg); }
+}
+
+
+/* ==========================================================================
+   12. أنيميشن الصندوق (Loot Box)
+   ========================================================================== */
+
+/* اهتزاز الصندوق قبل الفتح */
+@keyframes chestShake {
+    0%, 100% { transform: rotate(0deg); }
+    10%, 30%, 50%, 70%, 90% { transform: rotate(-5deg); }
+    20%, 40%, 60%, 80% { transform: rotate(5deg); }
+}
+
+/* فتح الصندوق */
+@keyframes chestOpen {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1.05);
+        filter: brightness(1.3);
+    }
+}
+
+/* شعاع ضوئي من الصندوق */
+@keyframes lightBurst {
+    0% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+    100% {
+        opacity: 0.3;
+        transform: scale(2);
+    }
+}
+
+
+/* ==========================================================================
+   13. أنيميشن السداسيات (Hexagons) - للمرحلة 4
+   ========================================================================== */
+
+/* دخول كل سداسي بتأخير */
+@keyframes hexagonEntry {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) rotate(180deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+/* تحويم السداسي */
+@keyframes hexagonHover {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-6px) scale(1.05);
+    }
+}
+
+/* اختيار السداسي */
+@keyframes hexagonSelected {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+
+/* ==========================================================================
+   14. أنيميشن الأحداث العشوائية (Events)
+   ========================================================================== */
+
+/* أيقونة حدث تطفو */
+@keyframes eventIconFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-10px) rotate(2deg);
+    }
+    50% {
+        transform: translateY(-5px) rotate(-2deg);
+    }
+    75% {
+        transform: translateY(-10px) rotate(1deg);
+    }
+}
+
+/* ظهور حدث إيجابي */
+@keyframes eventPositive {
+    0% {
+        transform: scale(0);
+        filter: hue-rotate(0deg);
+    }
+    50% {
+        transform: scale(1.2);
+        filter: hue-rotate(20deg) brightness(1.3);
+    }
+    100% {
+        transform: scale(1);
+        filter: hue-rotate(0deg);
+    }
+}
+
+/* ظهور حدث سلبي */
+@keyframes eventNegative {
+    0% {
+        transform: scale(0) rotate(-180deg);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+
+/* ==========================================================================
+   15. أنيميشن كتابة النص (Typewriter)
+   ========================================================================== */
+
+/* ظهور حرف حرف (سيُستخدم في القصة) */
+@keyframes typewriter {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+/* مؤشر كتابة وميض */
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+.typewriter-cursor {
+    display: inline-block;
+    width: 3px;
+    height: 1.2em;
+    background: var(--color-gold);
+    animation: blink 0.8s infinite;
+    margin-right: 4px;
+    vertical-align: middle;
+}
+
+
+/* ==========================================================================
+   16. أنيميشن التاج والفوز (Victory)
+   ========================================================================== */
+
+/* ظهور التاج */
+@keyframes crownEntry {
+    0% {
+        opacity: 0;
+        transform: translateY(-100px) scale(0.5) rotate(-180deg);
+    }
+    60% {
+        transform: translateY(10px) scale(1.2) rotate(20deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+    }
+}
+
+/* توهج التاج */
+@keyframes crownGlow {
+    0%, 100% {
+        filter:
+            drop-shadow(0 0 10px rgba(232, 184, 74, 0.5))
+            drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+    }
+    50% {
+        filter:
+            drop-shadow(0 0 30px rgba(232, 184, 74, 0.9))
+            drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+    }
+}
+
+
+/* ==========================================================================
+   17. أنيميشن الانتقال بين الشاشات
+   ========================================================================== */
+
+/* خروج شاشة */
+@keyframes screenExit {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+}
+
+/* دخول شاشة */
+@keyframes screenEnter {
+    from {
+        opacity: 0;
+        transform: scale(1.05);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* ==========================================================================
+   18. أنيميشن القدرات والهجمات (للمراحل اللاحقة)
+   ========================================================================== */
+
+/* ضربة سيف */
+@keyframes swordSlash {
+    0% {
+        opacity: 0;
+        transform: translateX(-100px) rotate(-45deg);
+    }
+    50% {
+        opacity: 1;
+        transform: translateX(0) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(100px) rotate(45deg);
+    }
+}
+
+/* درع يظهر */
+@keyframes shieldAppear {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+    100% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+}
+
+/* تفعيل التعويذة */
+@keyframes spellCast {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+        filter: blur(10px);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+        filter: blur(0);
+    }
+    100% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+}
+
+
+/* ==========================================================================
+   19. فئات مساعدة للأنيميشن (Utility Classes)
+   ========================================================================== */
+
+.animate-fade-in { animation: fadeIn var(--transition-slow) forwards; }
+.animate-fade-out { animation: fadeOut var(--transition-slow) forwards; }
+.animate-fade-up { animation: fadeInUp 0.6s var(--transition-bounce) forwards; }
+.animate-fade-down { animation: fadeInDown 0.6s var(--transition-bounce) forwards; }
+.animate-scale-in { animation: scaleIn 0.5s var(--transition-bounce) forwards; }
+.animate-pulse { animation: pulse 2s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulseGlow 2s ease-in-out infinite; }
+.animate-shake { animation: btnShake 0.3s ease; }
+
+/* تأخيرات متدرجة */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+
+
+/* ==========================================================================
+   20. تقليل الحركة (Reduced Motion) - للوصولية
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+/* ==========================================================================
+   21. هز الشاشة (Screen Shake)
+   ========================================================================== */
+
+@keyframes screenShakeLight {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+}
+
+@keyframes screenShakeMedium {
+    0%, 100% { transform: translate(0, 0) rotate(0); }
+    20% { transform: translate(-6px, -3px) rotate(-0.5deg); }
+    40% { transform: translate(6px, 3px) rotate(0.5deg); }
+    60% { transform: translate(-4px, 2px) rotate(-0.3deg); }
+    80% { transform: translate(4px, -2px) rotate(0.3deg); }
+}
+
+@keyframes screenShakeHeavy {
+    0%, 100% { transform: translate(0, 0) rotate(0); }
+    10% { transform: translate(-10px, -5px) rotate(-1deg); }
+    20% { transform: translate(10px, 5px) rotate(1deg); }
+    30% { transform: translate(-8px, 4px) rotate(-0.8deg); }
+    40% { transform: translate(8px, -4px) rotate(0.8deg); }
+    50% { transform: translate(-6px, 3px) rotate(-0.5deg); }
+    60% { transform: translate(6px, -3px) rotate(0.5deg); }
+    70% { transform: translate(-4px, 2px) rotate(-0.3deg); }
+    80% { transform: translate(4px, -2px) rotate(0.3deg); }
+    90% { transform: translate(-2px, 1px) rotate(-0.1deg); }
+}
+
+.screen-shake--light { animation: screenShakeLight 0.3s ease; }
+.screen-shake--medium { animation: screenShakeMedium 0.5s ease; }
+.screen-shake--heavy { animation: screenShakeHeavy 0.8s ease; }
