@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1280, initial-scale=1.0">
+    <meta name="description" content="سباع الجزيرة - لعبة مسابقات تنافسية بين لاعبين">
+    <title>سباع الجزيرة 🦁</title>
+
+    <!-- Google Fonts: Lalezar للعناوين + IBM Plex Sans Arabic للنصوص -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/screens.css">
+    <link rel="stylesheet" href="css/animations.css">
+
+    <!-- Favicon (مؤقت) -->
+    <link rel="icon" type="image/svg+xml" href="assets/svg/favicon.svg">
+</head>
+
+<body>
+
+    <!-- ================================================== -->
+    <!-- الحاوية الرئيسية للعبة -->
+    <!-- ================================================== -->
+    <main id="game-container" class="game-container">
+
+        <!-- ============================================== -->
+        <!-- 1. شاشة التحميل (Loading Screen) -->
+        <!-- ============================================== -->
+        <section id="screen-loading" class="screen screen--active">
+            <div class="loading-content">
+                <h1 class="loading-title">
+                    <img src="assets/images/ui/logo.png" alt="سباع الجزيرة" class="logo-img">
+                </h1>
+                <div class="loading-spinner"></div>
+                <p class="loading-text">جاري تحميل الحكاية...</p>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 2. شاشة البداية (Splash Screen) -->
+        <!-- ============================================== -->
+        <section id="screen-splash" class="screen">
+            <div class="splash-bg"></div>
+
+            <div class="splash-content">
+                <!-- لوح العنوان -->
+                <div class="title-board">
+                    <h1 class="game-title">
+                        <img src="assets/images/ui/logo.png" alt="سباع الجزيرة" class="logo-img">
+                    </h1>
+                    <p class="game-subtitle">حكاية الفرسان على جزيرة المجد</p>
+                </div>
+
+                <!-- الأزرار الرئيسية -->
+                <nav class="main-menu">
+                    <button class="btn btn--wood btn--large" data-action="start-adventure">
+                        <span class="btn-text">ابدأ المغامرة</span>
+                    </button>
+
+                    <button class="btn btn--wood" data-action="show-rules">
+                        <span class="btn-text">قواعد اللعبة</span>
+                    </button>
+
+                    <button class="btn btn--wood" data-action="show-credits">
+                        <span class="btn-text">عن اللعبة</span>
+                    </button>
+                </nav>
+
+                <!-- أزرار جانبية (صوت، إعدادات) -->
+                <div class="side-controls">
+                    <button class="btn-icon" data-action="toggle-music" title="الموسيقى">
+                        <span class="icon-music">🎵</span>
+                    </button>
+                    <button class="btn-icon" data-action="toggle-sfx" title="المؤثرات الصوتية">
+                        <span class="icon-sfx">🔊</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 3. شاشة إدخال الأسماء (Players Setup) -->
+        <!-- ============================================== -->
+        <section id="screen-players" class="screen screen--players">
+            <div class="players-names-layout">
+                <button id="btn-back-from-players" class="players-back-icon" aria-label="رجوع"
+                    data-action="back-to-splash">
+                    <img src="assets/images/icons/icon_back.png" alt="" />
+                </button>
+
+                <h1 class="players-names-title">من هم سباع اليوم؟</h1>
+
+                <div class="players-name-cards">
+                    <div class="players-name-card">
+                        <img class="players-name-card__bg" src="assets/images/ui/board_names.png" alt="" />
+                        <input id="player1-name" class="players-name-card__input" type="text" maxlength="16"
+                            placeholder="" autocomplete="off" />
+                    </div>
+
+                    <div class="players-name-card">
+                        <img class="players-name-card__bg" src="assets/images/ui/board_names.png" alt="" />
+                        <input id="player2-name" class="players-name-card__input" type="text" maxlength="16"
+                            placeholder="" autocomplete="off" />
+                    </div>
+                </div>
+
+                <button id="btn-start-game" class="btn btn--large btn--red players-start-btn"
+                    data-action="confirm-players">
+                    إلى الجزيرة
+                </button>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 4. شاشة القصة (Story Screen) -->
+        <!-- ============================================== -->
+        <section id="screen-story" class="screen">
+            <div class="story-bg" id="story-bg"></div>
+
+            <!-- طبقة البرق (اختيارية - تعمل تلقائياً) -->
+            <div class="story-lightning"></div>
+
+            <div class="story-content">
+                <div class="parchment-board story-parchment">
+                    <h2 class="story-title" id="story-title">الحكاية</h2>
+                    <div class="story-text" id="story-text">
+                        <!-- النص سيُحقن ديناميكياً -->
+                    </div>
+                </div>
+
+                <button class="btn btn--wood btn--large" data-action="continue-story">
+                    <span class="btn-text">متابعة الرحلة</span>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- ============================================== -->
+        <!-- 5. شاشة اختيار الموضوع (Topic Selection) -->
+        <!-- ============================================== -->
+        <section id="screen-topics" class="screen">
+            <div class="topics-bg" id="topics-bg"></div>
+
+            <!-- ===== المنطقة العلوية: اسم المستوى ===== -->
+            <div class="topics-level-header">
+                <div class="topics-level-name-wrap">
+                    <h2 class="topics-level-name" id="hud-level-name">شاطئ المرسى</h2>
+                </div>
+                <div class="topics-round-info">
+                    الجولة <span id="hud-round-current">1</span> / <span id="hud-round-total">5</span>
+                </div>
+                <div class="topics-turn" id="hud-turn">دور الفارس الأول</div>
+            </div>
+
+            <!-- ===== اللاعب 1 (يمين — RTL) ===== -->
+            <aside class="topics-player topics-player--1" id="hud-player1">
+                <div class="tp-top-row">
+                    <span class="tp-streak-val" id="hud-p1-streak">0</span>
+                    <span class="hud-icon hud-icon--streak"></span>
+                </div>
+                <div class="tp-name" id="hud-p1-name">اللاعب الأول</div>
+                <div class="tp-resources">
+                    <div class="tp-res" title="الذهب">
+                        <span class="hud-icon hud-icon--gold"></span>
+                        <span id="hud-p1-gold">0</span>
+                    </div>
+                    <div class="tp-res" title="القوت">
+                        <span class="hud-icon hud-icon--hp"></span>
+                        <span id="hud-p1-hp">100</span>
+                    </div>
+                </div>
+                <div class="tp-powers-label">الأسلحة:</div>
+                <div class="tp-powers" id="hud-p1-powers"></div>
+            </aside>
+
+            <!-- ===== اللاعب 2 (يسار — RTL) ===== -->
+            <aside class="topics-player topics-player--2" id="hud-player2">
+                <div class="tp-top-row tp-top-row--left">
+                    <span class="hud-icon hud-icon--streak"></span>
+                    <span class="tp-streak-val" id="hud-p2-streak">0</span>
+                </div>
+                <div class="tp-name" id="hud-p2-name">اللاعب الثاني</div>
+                <div class="tp-resources">
+                    <div class="tp-res" title="القوت">
+                        <span id="hud-p2-hp">100</span>
+                        <span class="hud-icon hud-icon--hp"></span>
+                    </div>
+                    <div class="tp-res" title="الذهب">
+                        <span id="hud-p2-gold">0</span>
+                        <span class="hud-icon hud-icon--gold"></span>
+                    </div>
+                </div>
+                <div class="tp-powers-label">الأسلحة:</div>
+                <div class="tp-powers" id="hud-p2-powers"></div>
+            </aside>
+
+            <!-- ===== وسط الشاشة: السداسيات + أزرار ===== -->
+            <div class="topics-center">
+                <div class="hexagons-grid" id="hexagons-grid">
+                    <!-- تُبنى من JS -->
+                </div>
+
+                <div class="topics-bottom-actions">
+                    <button class="btn-icon btn-icon--square" data-action="open-shop" title="المتجر">
+                        <span class="icon-shop">🛒</span>
+                    </button>
+                    <button class="btn-icon btn-icon--square" data-action="activate-bet" title="الرهان الأعمى"
+                        id="btn-bet">
+                        <span class="icon-bet">🎲</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 6. شاشة السؤال (Question Screen) -->
+        <!-- ============================================== -->
+        <section id="screen-question" class="screen screen--question screen--question-redesign">
+            <!-- blurred background layer -->
+            <div class="question-bg-blur" id="question-bg"></div>
+
+            <!-- Full HUD Replicated from Level Screen -->
+            <div class="question-top-hud">
+                <div class="topics-level-header">
+                    <div class="topics-level-name-wrap">
+                        <h2 class="topics-level-name" id="hud-level-name-q">شاطئ المرسى</h2>
+                    </div>
+                    <div class="topics-round-info">
+                        الجولة <span id="hud-round-current-q">1</span> / <span id="hud-round-total-q">5</span>
+                    </div>
+                    <div class="topics-turn" id="hud-turn-q">دور الفارس الأول</div>
+                </div>
+
+                <!-- Player 1 -->
+                <aside class="topics-player topics-player--1" id="hud-p1-q-container">
+                    <div class="tp-top-row">
+                        <span class="tp-streak-val" id="hud-p1-streak-q">0</span>
+                        <span class="hud-icon hud-icon--streak"></span>
+                    </div>
+                    <div class="tp-name" id="hud-p1-name-q">اللاعب الأول</div>
+                    <div class="tp-resources">
+                        <div class="tp-res" title="الذهب">
+                            <span class="hud-icon hud-icon--gold"></span>
+                            <span id="hud-p1-gold-q">0</span>
+                        </div>
+                        <div class="tp-res" title="القوت">
+                            <span class="hud-icon hud-icon--hp"></span>
+                            <span id="hud-p1-hp-q">100</span>
+                        </div>
+                    </div>
+                    <div class="tp-powers-label">الأسلحة:</div>
+                    <div class="tp-powers" id="hud-p1-powers-mini"></div>
+                </aside>
+
+                <!-- Player 2 -->
+                <aside class="topics-player topics-player--2" id="hud-p2-q-container">
+                    <div class="tp-top-row tp-top-row--left">
+                        <span class="hud-icon hud-icon--streak"></span>
+                        <span class="tp-streak-val" id="hud-p2-streak-q">0</span>
+                    </div>
+                    <div class="tp-name" id="hud-p2-name-q">اللاعب الثاني</div>
+                    <div class="tp-resources">
+                        <div class="tp-res" title="القوت">
+                            <span id="hud-p2-hp-q">100</span>
+                            <span class="hud-icon hud-icon--hp"></span>
+                        </div>
+                        <div class="tp-res" title="الذهب">
+                            <span id="hud-p2-gold-q">0</span>
+                            <span class="hud-icon hud-icon--gold"></span>
+                        </div>
+                    </div>
+                    <div class="tp-powers-label">الأسلحة:</div>
+                    <div class="tp-powers" id="hud-p2-powers-mini"></div>
+                </aside>
+
+                <div class="question-info">
+                    <span class="question-topic" id="question-topic">الموضوع</span>
+                    <span class="question-value">
+                        <span id="question-gold-value">10</span> ذهب
+                    </span>
+                    <span class="question-bet-badge hidden" id="question-bet-badge">🎲 رهان أعمى</span>
+                </div>
+            </div>
+
+            <!-- top row actions / timer -->
+            <div class="question-top-bar">
+                <div class="question-timer hud-timer-container">
+                    <img src="assets/images/icons/icon_timer.png" alt="" class="question-timer__icon">
+                    <span id="hud-timer" class="hud-timer">60</span>
+                    <div class="hud-timer-bar" style="display:none;">
+                        <div class="hud-timer-fill" id="hud-timer-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- question -->
+            <div class="question-center-wrap">
+                <h2 id="question-text" class="question-main-title">السؤال يظهر هنا</h2>
+
+                <div class="question-options-grid" id="question-options">
+                    <button class="option-btn option-btn--board" data-option="0">
+                        <span class="option-text">الخيار الأول</span>
+                    </button>
+
+                    <button class="option-btn option-btn--board" data-option="1">
+                        <span class="option-text">الخيار الثاني</span>
+                    </button>
+
+                    <button class="option-btn option-btn--board" data-option="2">
+                        <span class="option-text">الخيار الثالث</span>
+                    </button>
+
+                    <button class="option-btn option-btn--board" data-option="3">
+                        <span class="option-text">الخيار الرابع</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- bottom center -->
+            <div class="question-bottom-center">
+                <button id="btn-shop-question" class="question-shop-btn" aria-label="المتجر" data-action="open-shop">
+                    <img src="assets/images/icons/icon_shop.png" alt="">
+                </button>
+            </div>
+
+            <!-- if you already have powers bar / steal / actions, keep them, but reposition if needed -->
+            <div class="question-bottom-strip">
+                <div class="steal-banner hidden" id="steal-banner">
+                    <span class="steal-text">⚡ فرصة السرقة! <span id="steal-player-name"></span></span>
+                </div>
+                <div class="active-powers" id="active-powers">
+                    <!-- القدرات المشتراة ستظهر هنا -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 7. شاشة صندوق المكافآت (Loot Box) -->
+        <!-- ============================================== -->
+        <!-- شاشة صندوق المكافآت -->
+        <section id="screen-loot" class="screen">
+            <div class="loot-bg"></div>
+
+            <div class="loot-content">
+                <!-- العنوان -->
+                <h2 class="loot-title" id="loot-title">🏁 اكتمل المستوى!</h2>
+                <p class="loot-subtitle" id="loot-subtitle">صندوق المكافآت بانتظاركما</p>
+
+                <!-- الصندوق -->
+                <div class="loot-chest-container" id="loot-chest-container">
+                    <div class="loot-light-burst" id="loot-light-burst"></div>
+                    <div class="loot-chest loot-chest--shaking" id="loot-chest"><img src="assets/images/ui/loot_box_closed.png" id="loot-chest-img" class="loot-chest-img"></div>
+                </div>
+                <p class="loot-tap-hint" id="loot-tap-hint">اضغط على الصندوق لفتحه!</p>
+
+                <!-- المكافآت -->
+                <div class="loot-rewards" id="loot-rewards">
+                    <!-- ستُحقن ديناميكياً -->
+                </div>
+
+                <!-- زر المتابعة -->
+                <div class="loot-actions" id="loot-actions">
+                    <button class="btn btn--wood btn--large" data-action="loot-continue">
+                        <span class="btn-text">متابعة الرحلة</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ============================================== -->
+        <!-- 8. شاشة النهاية (End Screen) -->
+        <!-- شاشة النهاية -->
+        <section id="screen-end" class="screen">
+            <div class="end-bg" id="end-bg"></div>
+
+            <div class="end-content" id="end-content">
+                <!-- سيُبنى ديناميكياً من EndScreen -->
+            </div>
+        </section>
+
+
+    </main>
+
+    <!-- ================================================== -->
+    <!-- المودالات (Modals) - خارج الشاشات -->
+    <!-- ================================================== -->
+
+    <!-- مودال المتجر -->
+    <div class="modal" id="modal-shop">
+        <div class="modal-overlay" data-action="close-modal"></div>
+        <div class="modal-content modal-content--large modal-content--shop">
+            <div class="modal-header">
+                <h2 class="modal-title">متجر الأسلحة والتعويذات</h2>
+                <button class="modal-close" data-action="close-modal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="shop-player-info">
+                    <span>⚠️ الشراء بالقوت!</span>
+                    <span>القوت المتاح: <strong id="shop-player-hp">100</strong> ❤️</span>
+                </div>
+                <div class="shop-grid" id="shop-grid">
+                    <!-- القدرات ستُحقن ديناميكياً من ShopScreen -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- مودال القواعد -->
+    <div class="modal" id="modal-rules">
+        <div class="modal-overlay" data-action="close-modal"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">قواعد اللعبة</h2>
+                <button class="modal-close" data-action="close-modal">✕</button>
+            </div>
+            <div class="modal-body" id="rules-body">
+                <!-- نص القواعد سيُحقن ديناميكياً -->
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال الأحداث العشوائية -->
+    <div class="modal" id="modal-event">
+        <div class="modal-overlay"></div>
+        <div class="modal-content modal-content--event">
+            <div class="event-icon" id="event-icon"></div>
+            <h2 class="event-name" id="event-name">اسم الحدث</h2>
+            <p class="event-description" id="event-description">وصف الحدث</p>
+            <button class="btn btn--wood" data-action="close-event">
+                <span class="btn-text">استمرار</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- مودال تأكيد الرهان -->
+    <div class="modal" id="modal-bet-confirm">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">🎲 الرهان الأعمى</h2>
+            </div>
+            <div class="modal-body">
+                <p class="bet-warning">
+                    إذا أجبت بشكل صحيح، ستحصل على <strong>ضعف النقاط</strong>.<br>
+                    وإذا أخطأت، ستخسر <strong>مقدار نقاط السؤال</strong>.<br>
+                    <span class="bet-note">(يمكن استخدامه مرة واحدة في كل مستوى)</span>
+                </p>
+                <div class="modal-actions">
+                    <button class="btn btn--wood" data-action="cancel-bet">
+                        <span class="btn-text">إلغاء</span>
+                    </button>
+                    <button class="btn btn--red" data-action="confirm-bet">
+                        <span class="btn-text">راهن!</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- مودال شرح الإجابة -->
+    <div class="modal" id="modal-explanation">
+        <div class="modal-overlay"></div>
+        <div class="modal-content modal-content--explanation">
+            <div class="explanation-header">
+                <span class="explanation-icon" id="explanation-result-icon">✓</span>
+                <h2 class="explanation-title" id="explanation-title">الإجابة الصحيحة</h2>
+            </div>
+
+            <div class="explanation-correct-answer">
+                <span class="explanation-label">الإجابة:</span>
+                <span class="explanation-answer-text" id="explanation-answer-text"></span>
+            </div>
+
+            <div class="explanation-body">
+                <div class="parchment-mini">
+                    <p class="explanation-text" id="explanation-text">
+                        <!-- نص الشرح سيُحقن ديناميكياً -->
+                    </p>
+                </div>
+            </div>
+
+            <button class="btn btn--wood" data-action="close-explanation">
+                <span class="btn-text">متابعة</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ================================================== -->
+    <!-- طبقة الإشعارات (Notifications) -->
+    <!-- ================================================== -->
+    <div id="notifications-container" class="notifications-container">
+        <!-- إشعارات الإنجازات والتنبيهات ستُحقن هنا -->
+    </div>
+
+    <!-- ================================================== -->
+    <!-- طبقة التأثيرات البصرية (VFX Layer) -->
+    <!-- ================================================== -->
+    <div id="vfx-layer" class="vfx-layer">
+        <!-- تأثيرات بصرية مؤقتة (بريق، شرر، إلخ) -->
+    </div>
+
+    <!-- ================================================== -->
+    <!-- JavaScript Files -->
+    <!-- ================================================== -->
+    <script src="js/config.js"></script>
+    <script src="js/questions.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/systems.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/screens.js"></script>
+
+</body>
+
+</html>
